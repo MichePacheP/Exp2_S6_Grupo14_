@@ -1,0 +1,20 @@
+# Snyk (https://snyk.io) policy file, patches or ignores known vulnerabilities.
+version: v1.25.1
+# ignores vulnerabilities until expiry date; change duration by modifying expiry date
+ignore:
+  SNYK-JAVA-JAKARTAVALIDATION-20936881:
+    - '*':
+        reason: >-
+          No explotable: requiere un SecurityManager activo; desde JDK 18 (JEP
+          411) Java no permite instalarlo salvo con
+          -Djava.security.manager=allow, que la app no usa, y JEP 486 lo elimina
+          en JDK 24. La correccion solo existe en 4.0.0-M1 (version preliminar,
+          incompatible con Hibernate Validator 9.1). Revisar al vencer.
+        expires: 2027-05-07T00:00:00.000Z
+        created: 2026-11-07T17:01:16.330Z
+patch: {}
+# Snyk Code no analiza los tests: sus "Hardcoded Passwords" (severidad baja) son contrasenas de
+# ejemplo de los datos de prueba, no credenciales reales. El codigo de produccion se analiza entero.
+exclude:
+  code:
+    - src/test/**
